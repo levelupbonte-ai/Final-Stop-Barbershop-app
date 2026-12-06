@@ -226,3 +226,13 @@ export function PageTitle({ label, title, intro }: { label: string; title: strin
     </div>
   );
 }
+
+/** Shown when a specialist has no published price list yet. */
+export function NoMenuYet({ name }: { name: string }) {
+  return (
+    <p className='max-w-xl text-[15px] leading-relaxed text-ivory/60'>
+      {name}&rsquo;s price list is not online yet. Book with {name} and describe the style you want, or call the shop
+      for a quote.
+    </p>
+  );
+}
