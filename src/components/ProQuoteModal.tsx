@@ -94,7 +94,7 @@ export default function ProQuoteModal({ isOpen, onClose }: ProQuoteModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div data-lenis-prevent className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
       <div 
         id="pro-quote-modal"
         className="relative w-full max-w-xl bg-[#121216] border border-gold/40 rounded-sm shadow-2xl p-6 sm:p-8 my-8 text-white animate-in fade-in zoom-in-95 duration-200"
@@ -119,7 +119,7 @@ export default function ProQuoteModal({ isOpen, onClose }: ProQuoteModalProps) {
               <span className="text-[11px] font-mono uppercase tracking-widest text-gold font-bold">
                 Inquiry Received
               </span>
-              <h3 className="text-2xl font-serif font-bold text-white">
+              <h3 className="text-2xl font-serif font-medium text-white">
                 Quote Request #{submittedTicket} Submitted
               </h3>
               <p className="text-sm text-gray-300 max-w-md mx-auto leading-relaxed">
@@ -165,7 +165,7 @@ export default function ProQuoteModal({ isOpen, onClose }: ProQuoteModalProps) {
                 <Briefcase className="w-3.5 h-3.5" />
                 <span>VIP Events, Group Packages & Productions</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+              <h2 className="text-2xl sm:text-3xl font-serif font-medium text-white">
                 Request a VIP Group Quote
               </h2>
               <p className="text-xs sm:text-sm text-gray-400 mt-1">

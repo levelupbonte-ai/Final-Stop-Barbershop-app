@@ -4,11 +4,13 @@
  */
 
 import { useState, useEffect, useCallback } from 'react';
-import Lenis from 'lenis';
+import { AnimatePresence } from 'motion/react';
 
 // Shared Top & Bottom Site Shell
 import Navbar, { NavView } from './components/Navbar';
 import Footer from './components/Footer';
+import MobileBar from './components/MobileBar';
+import { Cursor, Intro, PageTransition, scrollToTop, useSmoothScroll } from './components/fx';
 
 // Dedicated page folders (each interface in its own folder under src/pages/)
 import HomePage from './pages/home';
@@ -172,26 +174,7 @@ export default function App() {
     updateDocumentSEO(currentView);
   }, [currentView]);
 
-  // Lenis Smooth Scroll (v0 Template Inertia Scroll)
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, [currentView]);
+  useSmoothScroll();
 
   // Sync location on mount (strip any legacy #hash) and on browser Back / Forward
   const syncLocationState = useCallback(() => {
@@ -203,7 +186,6 @@ export default function App() {
     if (parsed.barberId && barbers.some((b) => b.id === parsed.barberId)) {
       setSelectedBarberId(parsed.barberId);
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [barbers]);
 
   useEffect(() => {
@@ -252,9 +234,11 @@ export default function App() {
       window.history.pushState(null, '', nextPath);
     }
 
+    if (view === currentView && view !== 'barber-profile') scrollToTop();
     setCurrentView(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const pageKey = currentView === 'barber-profile' ? `barber-${selectedBarberId}` : currentView;
 
   const handleOpenCheckStatus = (initialQuery?: string) => {
     setStatusQuery(initialQuery || '');
@@ -373,7 +357,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-dark-bg text-gray-200 flex flex-col justify-between">
+    <div className="min-h-screen bg-dark-bg text-ivory flex flex-col justify-between">
+      <Intro />
+      <Cursor />
       {/* Persistent Top Navbar across all pages */}
       <Navbar
         currentView={currentView === 'barber-profile' ? 'barbers' : currentView}
@@ -385,18 +371,39 @@ export default function App() {
         isWaitlistOpen={isWaitlistOpen}
       />
 
-      {/* Active Page Content in the Body */}
-      <main className="flex-1">
-        {renderPage()}
-      </main>
+      {/* Active page, with a curtain between pages */}
+      <AnimatePresence mode="wait" onExitComplete={scrollToTop}>
+        <PageTransition key={pageKey}>
+          <main className="flex-1">
+            {renderPage()}
+          </main>
 
-      {/* Persistent Bottom Footer across all pages */}
-      <Footer
-        onNavigateToBooking={(barberId) => navigateTo('booking', { barberId })}
-        onNavigateToView={(view: NavView) => navigateTo(view as ActiveView)}
-        onSelectBarber={(barberId) => navigateTo('barber-profile', { barberId })}
-        onOpenPolicies={() => navigateTo('policies')}
-      />
+          <Footer
+            onNavigateToBooking={(barberId) => navigateTo('booking', { barberId })}
+            onNavigateToView={(view: NavView) => navigateTo(view as ActiveView)}
+            onSelectBarber={(barberId) => navigateTo('barber-profile', { barberId })}
+            onOpenPolicies={() => navigateTo('policies')}
+          />
+        </PageTransition>
+      </AnimatePresence>
+
+      {currentView !== 'booking' && currentView !== 'waitlist' && (
+        <MobileBar
+          key={pageKey}
+          mapsUrl={site.contact.mapsUrl}
+          onCall={() => setIsCallModalOpen(true)}
+          onBook={() =>
+            currentView === 'barber-profile'
+              ? navigateTo('booking', { barberId: selectedBarberId })
+              : navigateTo('booking')
+          }
+          bookLabel={
+            currentView === 'barber-profile'
+              ? `Book with ${barbers.find((b) => b.id === selectedBarberId)?.name ?? 'us'}`
+              : 'Book now'
+          }
+        />
+      )}
 
       {/* Salon Policies & Safety Rules Modal (fallback if triggered directly) */}
       <ShopPoliciesModal

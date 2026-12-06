@@ -150,7 +150,7 @@ export default function WalkInHubModal({
   const promo = site.promoPopup;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+    <div data-lenis-prevent className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
       <div
         className="bg-[#151517] border border-gold/40 rounded-[2.5rem] w-full max-w-lg p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
@@ -175,7 +175,7 @@ export default function WalkInHubModal({
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-2">
+            <h3 className="text-xl sm:text-2xl font-serif font-medium text-white mb-2">
               Waitlist Closed by Owner
             </h3>
 
@@ -231,7 +231,7 @@ export default function WalkInHubModal({
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-2">
+            <h3 className="text-xl sm:text-2xl font-serif font-medium text-white mb-2">
               Join Today&rsquo;s Waitlist
             </h3>
 
@@ -306,7 +306,7 @@ export default function WalkInHubModal({
                               : 'bg-[#0A0A0B] text-gray-300 border-white/15 hover:border-gold/40'
                           }`}
                         >
-                          <span className="block text-sm font-serif font-bold">{meta.name}</span>
+                          <span className="block text-sm font-serif font-medium">{meta.name}</span>
                           <span className={`block text-[10px] mt-0.5 ${isSelected ? 'text-black/80' : 'text-gray-400'}`}>
                             {specKey === 'lusca' ? "Men's Cuts & Beard" : "Women's Braids & Locs"}
                           </span>
@@ -401,7 +401,7 @@ export default function WalkInHubModal({
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-2">
+            <h3 className="text-xl sm:text-2xl font-serif font-medium text-white mb-2">
               Get Exclusive Promos &amp; {promo.discountLabel}
             </h3>
 

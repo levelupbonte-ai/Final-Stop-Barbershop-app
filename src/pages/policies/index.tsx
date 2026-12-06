@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useSiteData } from '../../lib/site/SiteDataProvider';
+import { PageTitle } from '../../components/kit';
 
 interface PoliciesPageProps {
   onNavigateToBooking: () => void;
@@ -143,32 +144,12 @@ export default function PoliciesPage({
   ];
 
   return (
-    <div className="pt-28 sm:pt-36 pb-20 px-4 sm:px-6 max-w-6xl mx-auto w-full">
-      {/* Editorial Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55 }}
-        className="text-center max-w-3xl mx-auto mb-14"
-      >
-        <span className="text-gold text-[10px] sm:text-[11px] uppercase tracking-[0.28em] font-mono font-semibold block mb-3">
-          Safety, Hygiene &amp; House Rules
-        </span>
-        <h1
-          className="font-sans font-black uppercase tracking-tight text-white leading-[0.98] mb-5"
-          style={{ fontSize: 'clamp(2.1rem, 5vw, 3.85rem)' }}
-        >
-          SALON SECURITY &amp;{' '}
-          <span className="font-serif italic font-normal text-gold-gradient capitalize">
-            Sanctuary Standards
-          </span>
-        </h1>
-        <div className="divider-gold-fade max-w-xs mx-auto mb-5" />
-        <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
-          Crafted to protect your health, your time, and the serene atmosphere at{' '}
-          <strong className="text-white">{site.name}</strong> ({site.contact.address}).
-        </p>
-      </motion.div>
+    <div className="pt-32 md:pt-44 pb-20 px-5 sm:px-8 lg:px-12 max-w-[1440px] mx-auto w-full">
+      <PageTitle
+        label='Policies'
+        title={'House rules,\nkept simple.'}
+        intro={`Hygiene, timing and payment at ${site.name}, ${site.contact.address}.`}
+      />
 
       {/* Sculpted Curved Policy Pavilion */}
       <div className="rounded-[2.75rem] bg-gradient-to-b from-white/[0.035] via-[#121116]/90 to-[#0B0A0E]/95 border border-white/[0.09] p-5 sm:p-10 md:p-12 shadow-[0_32px_90px_rgba(0,0,0,0.75)] relative overflow-hidden mb-14">
@@ -201,7 +182,7 @@ export default function PoliciesPage({
                       </span>
                     </div>
 
-                    <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3 flex items-center gap-2.5">
+                    <h2 className="text-xl sm:text-2xl font-serif font-medium text-white mb-3 flex items-center gap-2.5">
                       <Icon className="w-5 h-5 text-gold shrink-0" />
                       <span>{section.title}</span>
                     </h2>
@@ -243,7 +224,7 @@ export default function PoliciesPage({
           <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-gold font-semibold block mb-1.5">
             Direct Artisan Assistance
           </span>
-          <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-1.5">
+          <h3 className="text-xl sm:text-2xl font-serif font-medium text-white mb-1.5">
             Have a Question About Scalp Prep or Scheduling?
           </h3>
           <p className="text-xs sm:text-sm text-gray-400 max-w-xl">

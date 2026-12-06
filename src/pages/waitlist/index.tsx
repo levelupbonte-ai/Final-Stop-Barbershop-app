@@ -20,6 +20,7 @@ import {
   resolveSpecialistKey
 } from '../../lib/site/specialist';
 import type { PublicQueueEntry } from '../../types/content';
+import { PageTitle } from '../../components/kit';
 
 interface StoredTicket {
   ticketCode: string;
@@ -165,20 +166,12 @@ export default function WaitlistPage({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-16 w-full font-sans">
-      {/* Page Title */}
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <span className="text-gold font-mono text-xs uppercase tracking-[0.25em] font-bold block mb-2">
-          Live Walk-In Queue
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white mb-4">
-          Digital Walk-In Lounge &amp; Live Queue
-        </h1>
-        <div className="divider-gold-fade max-w-xs mx-auto mb-4"></div>
-        <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
-          Choose your specialist (**Lusca** for Men&rsquo;s Barbering or **Mika** for Women&rsquo;s Braids &amp; Locs) and check into the live walk-in queue.
-        </p>
-      </div>
+    <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-32 md:pt-44 pb-16 w-full font-sans">
+      <PageTitle
+        label='Walk-in line'
+        title={'Skip the wait\nin the shop.'}
+        intro='Pick your specialist and join the live walk-in line from your phone. Come in when your turn is close.'
+      />
 
       {/* Active Ticket Banner if already joined */}
       {activeTicket && (
@@ -189,7 +182,7 @@ export default function WaitlistPage({
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Your Active Walk-In Pass</span>
               </span>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+              <h2 className="text-2xl sm:text-3xl font-serif font-medium text-white">
                 Ticket #{activeTicket.ticketCode} &bull; {activeTicket.name}
               </h2>
               <p className="text-xs text-gray-400 mt-1">
@@ -214,7 +207,7 @@ export default function WaitlistPage({
           <div className="card-luxury rounded-[2.5rem]! p-7 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10 mb-6">
               <div>
-                <h2 className="text-xl font-serif font-bold text-white flex items-center gap-2.5">
+                <h2 className="text-xl font-serif font-medium text-white flex items-center gap-2.5">
                   <Users className="w-5 h-5 text-gold" />
                   <span>Live Shop Queue</span>
                 </h2>
@@ -253,7 +246,7 @@ export default function WaitlistPage({
             ) : queue.length === 0 ? (
               <div className="py-12 text-center">
                 <Clock className="w-10 h-10 text-gold/40 mx-auto mb-3" />
-                <h3 className="text-base font-serif font-bold text-white mb-1">No wait right now!</h3>
+                <h3 className="text-base font-serif font-medium text-white mb-1">No wait right now!</h3>
                 <p className="text-xs text-gray-400 max-w-sm mx-auto">
                   The chairs are open. Walk in now and take the seat immediately.
                 </p>
@@ -311,7 +304,7 @@ export default function WaitlistPage({
         {/* Right Col: Join Waitlist Form */}
         <div className="space-y-6">
           <div className="card-luxury rounded-[2.5rem]! p-7 sm:p-8">
-            <h2 className="text-lg font-serif font-bold text-white mb-1 flex items-center gap-2">
+            <h2 className="text-lg font-serif font-medium text-white mb-1 flex items-center gap-2">
               <Scissors className="w-4 h-4 text-gold" />
               <span>Join Live Walk-In Line</span>
             </h2>
@@ -340,7 +333,7 @@ export default function WaitlistPage({
                             : 'bg-white/[0.03] text-gray-300 border-white/15 hover:border-gold/40'
                         }`}
                       >
-                        <span className="block text-xs font-serif font-bold">{meta.name}</span>
+                        <span className="block text-xs font-serif font-medium">{meta.name}</span>
                         <span className={`block text-[10px] mt-0.5 ${isSelected ? 'text-black/80' : 'text-gray-400'}`}>
                           {specKey === 'lusca' ? "Men's Cuts & Beard" : "Women's Braids & Locs"}
                         </span>

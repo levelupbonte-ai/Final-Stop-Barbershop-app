@@ -218,7 +218,7 @@ function toSiteConfig(raw: z.infer<typeof websiteSchema>): SiteConfig {
           ? { lat: coords.lat, lng: coords.lng }
           : null
     },
-    hours: { summary: stringArray.parse(hours.summary ?? []) },
+    hours: { summary: stringArray.parse(hours.summary ?? []), weekly: parseWeekly(hours.weekly) },
     social: Object.fromEntries(
       Object.entries(social).filter(([, v]) => safeUrl(v) !== null)
     ) as Record<string, string>,
@@ -298,6 +298,19 @@ function toBarberProfile(row: z.infer<typeof teamRow>, reviews: ReviewItem[]): B
 // ---------------------------------------------------------------------------
 // Reads
 // ---------------------------------------------------------------------------
+
+// Opening hours per day ('mon'…'sun' → ['10:00', '18:00'] or null when closed).
+function parseWeekly(value: unknown): Record<string, [string, string] | null> {
+  const out: Record<string, [string, string] | null> = {};
+  if (!value || typeof value !== 'object') return out;
+  for (const [day, range] of Object.entries(value as Record<string, unknown>)) {
+    out[day] =
+      Array.isArray(range) && range.length === 2 && range.every((t) => typeof t === 'string' && /^\d{2}:\d{2}$/.test(t))
+        ? [range[0] as string, range[1] as string]
+        : null;
+  }
+  return out;
+}
 
 export interface SiteContent {
   site: SiteConfig;

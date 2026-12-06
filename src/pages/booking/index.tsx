@@ -313,7 +313,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
   return (
     <div className="w-full overflow-x-clip font-sans">
       {/* Main Atelier Content */}
-      <div className="pt-28 sm:pt-36 pb-16 px-5 sm:px-8 lg:px-12 xl:px-16 w-full max-w-7xl mx-auto">
+      <div className="pt-32 md:pt-44 pb-16 px-5 sm:px-8 lg:px-12 xl:px-16 w-full max-w-7xl mx-auto">
         {isSuccess ? (
           /* =========================================================================
              CONFIRMED ATELIER PASS SCREEN
@@ -331,7 +331,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
             <span className="text-emerald-400 font-mono text-xs uppercase tracking-[0.25em] font-bold block mb-2">
               Chair Reserved &middot; Pass Issued
             </span>
-            <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white mb-3">
+            <h1 className="text-3xl sm:text-4xl font-serif font-medium text-white mb-3">
               We Look Forward to Welcoming You
             </h1>
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-6">
@@ -350,7 +350,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <div>
-                  <span className="text-white font-serif font-bold text-lg block">
+                  <span className="text-white font-serif font-medium text-lg block">
                     {confirmedData?.serviceName}
                   </span>
                   <span className="text-xs text-gray-400">
@@ -406,19 +406,11 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
             {/* Editorial Atelier Header */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-white/10 mb-8">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-gold font-mono text-[11px] uppercase tracking-[0.25em] font-bold mb-3">
-                  <span>{activeUniverseMeta.craftBadge} &middot; {site.name}</span>
-                </div>
-                <h1
-                  className="font-serif italic text-white leading-[1.02] tracking-tight"
-                  style={{ fontSize: 'clamp(2.25rem, 5vw, 4rem)' }}
-                >
-                  Reserve with{' '}
-                  <span className="not-italic font-sans font-black uppercase text-gold">
-                    {activeUniverseMeta.name}
-                  </span>
+                <p className="eyebrow mb-5">Book · {site.name}</p>
+                <h1 className="font-serif text-[clamp(2.6rem,7vw,5.5rem)] font-light leading-[0.94] tracking-[-0.03em] text-ivory">
+                  Book with <span className="italic text-gold">{activeBarberProfile?.name ?? activeUniverseMeta.name}</span>
                 </h1>
-                <p className="text-gray-400 text-sm sm:text-base mt-3 leading-relaxed max-w-xl">
+                <p className="text-ivory/60 text-sm sm:text-base mt-4 leading-relaxed max-w-xl">
                   {activeUniverseMeta.description}
                 </p>
               </div>
@@ -511,7 +503,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex items-center gap-4">
                           <div
-                            className={`w-14 h-14 rounded-full flex flex-col items-center justify-center font-serif font-bold text-base border transition-all shrink-0 ${
+                            className={`w-14 h-14 rounded-full flex flex-col items-center justify-center font-serif font-medium text-base border transition-all shrink-0 ${
                               isSelected
                                 ? 'bg-gold text-black border-gold shadow-[0_0_20px_rgba(197,160,89,0.5)]'
                                 : 'bg-[#18181F] text-gold border-gold/30 group-hover:border-gold'
@@ -525,7 +517,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                                 {meta.craftBadge}
                               </span>
                             </div>
-                            <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mt-0.5">
+                            <h2 className="text-xl sm:text-2xl font-serif font-medium text-white mt-0.5">
                               {profile?.name ?? meta.name} &mdash;{' '}
                               <span className="text-gold italic">{meta.universeTitle}</span>
                             </h2>
@@ -581,7 +573,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                             <span className="text-[10px] font-sans font-extrabold uppercase tracking-[0.22em] text-gold block">
                               Models Proposed by {activeUniverseMeta.name}
                             </span>
-                            <h3 className="text-lg font-serif font-bold text-white">
+                            <h3 className="text-lg font-serif font-medium text-white">
                               Select a Signature Model or Choose from {activeUniverseMeta.name}&rsquo;s Menu Below
                             </h3>
                           </div>
@@ -625,7 +617,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                                   <span className="text-[9px] font-sans font-extrabold uppercase tracking-[0.18em] text-gold block truncate">
                                     {model.category}
                                   </span>
-                                  <p className="text-xs font-serif font-bold text-white line-clamp-1">
+                                  <p className="text-xs font-serif font-medium text-white line-clamp-1">
                                     {model.title}
                                   </p>
                                 </div>
@@ -696,7 +688,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                                 </span>
 
                                 <h3
-                                  className={`text-lg sm:text-xl font-serif font-bold tracking-tight transition-colors truncate ${
+                                  className={`text-lg sm:text-xl font-serif font-medium tracking-tight transition-colors truncate ${
                                     isSelected ? 'text-gold' : 'text-white group-hover:text-gold-light'
                                   }`}
                                 >
@@ -719,7 +711,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                                   <Clock className="w-3 h-3 text-gold/70" />
                                   {service.duration}
                                 </span>
-                                <span className="text-xl sm:text-2xl font-serif font-bold text-gold tabular-nums">
+                                <span className="text-xl sm:text-2xl font-serif font-medium text-gold tabular-nums">
                                   {service.price}
                                 </span>
                               </div>
@@ -776,14 +768,14 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                     {/* Dedicated Specialist Banner */}
                     <div className="p-5 sm:p-6 rounded-[2rem] bg-gradient-to-r from-gold/[0.12] via-white/[0.02] to-transparent border border-gold/35 flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-gold text-black font-serif font-bold text-sm flex items-center justify-center shadow-[0_0_16px_rgba(197,160,89,0.4)]">
+                        <div className="w-12 h-12 rounded-full bg-gold text-black font-serif font-medium text-sm flex items-center justify-center shadow-[0_0_16px_rgba(197,160,89,0.4)]">
                           {activeBarberProfile?.initials ?? activeUniverseMeta.name.slice(0, 2).toUpperCase()}
                         </div>
                         <div>
                           <span className="text-[10px] font-sans font-extrabold uppercase tracking-[0.2em] text-gold block">
                             Selected Specialist Chair
                           </span>
-                          <h3 className="text-lg font-serif font-bold text-white">
+                          <h3 className="text-lg font-serif font-medium text-white">
                             {activeBarberProfile?.name ?? activeUniverseMeta.name} &mdash;{' '}
                             <span className="text-gold">{activeUniverseMeta.universeTitle}</span>
                           </h3>
@@ -807,7 +799,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                           <span className="text-gold font-mono text-[11px] uppercase tracking-[0.22em] font-bold block mb-1">
                             01 &middot; Calendar
                           </span>
-                          <h2 className="text-2xl font-serif font-bold text-white">
+                          <h2 className="text-2xl font-serif font-medium text-white">
                             Select Day with {activeUniverseMeta.name}
                           </h2>
                         </div>
@@ -854,7 +846,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                               <span className="text-[10px] uppercase font-mono tracking-wider opacity-80">
                                 {format(day, 'EEE')}
                               </span>
-                              <span className="text-xl font-serif font-bold my-0.5">
+                              <span className="text-xl font-serif font-medium my-0.5">
                                 {format(day, 'd')}
                               </span>
                               <span className="text-[10px] font-mono opacity-75">
@@ -871,7 +863,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                       <span className="text-gold font-mono text-[11px] uppercase tracking-[0.22em] font-bold block mb-1">
                         02 &middot; Time Slot
                       </span>
-                      <h2 className="text-2xl font-serif font-bold text-white mb-4">
+                      <h2 className="text-2xl font-serif font-medium text-white mb-4">
                         Available Chair Hours for {activeUniverseMeta.name}
                       </h2>
 
@@ -939,7 +931,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                       <span className="text-gold font-mono text-[11px] uppercase tracking-[0.22em] font-bold block mb-1">
                         Step 03 &middot; Personalization
                       </span>
-                      <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-2">
+                      <h2 className="text-2xl sm:text-3xl font-serif font-medium text-white mb-2">
                         Your Guest Pass Details
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-400">
@@ -1104,7 +1096,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                       <span className="text-gold font-mono text-[11px] uppercase tracking-[0.22em] font-bold block mb-1">
                         Step 04 &middot; Final Verification
                       </span>
-                      <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-2">
+                      <h2 className="text-2xl sm:text-3xl font-serif font-medium text-white mb-2">
                         Confirm Your Atelier Pass
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-400">
@@ -1120,12 +1112,12 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                           <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-gold block">
                             {site.name} &middot; {activeUniverseMeta.universeTitle}
                           </span>
-                          <h3 className="text-2xl font-serif font-bold text-white mt-1">
+                          <h3 className="text-2xl font-serif font-medium text-white mt-1">
                             {selectedService?.name}
                           </h3>
                         </div>
                         <div className="text-right">
-                          <span className="text-2xl sm:text-3xl font-serif font-bold text-gold block">
+                          <span className="text-2xl sm:text-3xl font-serif font-medium text-gold block">
                             {selectedService?.price}
                           </span>
                           <span className="text-[11px] font-mono text-gray-400">
@@ -1252,7 +1244,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                           <span className="text-[10px] font-mono uppercase tracking-widest text-gold block">
                             {activeUniverseMeta.universeTitle}
                           </span>
-                          <p className="text-sm font-serif font-bold text-white line-clamp-1">
+                          <p className="text-sm font-serif font-medium text-white line-clamp-1">
                             {activeArtItem.title}
                           </p>
                         </div>
@@ -1269,7 +1261,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                       <span className="text-[11px] font-sans font-bold uppercase tracking-[0.18em] text-gray-400">
                         Dedicated Specialist
                       </span>
-                      <span className="text-xs font-serif font-bold text-gold">
+                      <span className="text-xs font-serif font-medium text-gold">
                         {activeBarberProfile?.name ?? activeUniverseMeta.name} ({activeUniverseMeta.universeTitle})
                       </span>
                     </div>
@@ -1279,7 +1271,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                         <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-gold block mb-1">
                           Selected Craft
                         </span>
-                        <h3 className="text-xl font-serif font-bold text-white">
+                        <h3 className="text-xl font-serif font-medium text-white">
                           {selectedService?.name}
                         </h3>
                         <span className="text-xs font-mono text-gray-400 flex items-center gap-1.5 mt-1">
@@ -1287,7 +1279,7 @@ export default function BookingPage({ onBackToHome, initialBarber, initialServic
                           {selectedService?.duration} &middot; {selectedService?.category}
                         </span>
                       </div>
-                      <span className="text-2xl font-serif font-bold text-gold tabular-nums">
+                      <span className="text-2xl font-serif font-medium text-gold tabular-nums">
                         {selectedService?.price}
                       </span>
                     </div>
