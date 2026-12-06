@@ -73,7 +73,7 @@ export default function ImageLightboxModal({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl animate-fadeIn font-sans"
+      data-lenis-prevent className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl animate-fadeIn font-sans"
       onClick={onClose}
     >
       <div 
@@ -115,7 +115,7 @@ export default function ImageLightboxModal({
                 <Scissors className="w-3.5 h-3.5" />
                 <span>{eyebrowLabel}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white leading-tight tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-serif font-medium text-white leading-tight tracking-tight">
                 {image.title || image.alt}
               </h2>
             </div>

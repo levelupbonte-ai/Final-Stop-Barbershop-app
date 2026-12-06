@@ -6,6 +6,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { useSiteData } from '../../lib/site/SiteDataProvider';
+import { PageTitle } from '../../components/kit';
 
 interface RoutePlannerPageProps {
   onBackToHome: () => void;
@@ -41,26 +42,8 @@ export default function RoutePlannerPage(_props: RoutePlannerPageProps) {
   }, []);
 
   return (
-    <div className="pt-28 sm:pt-36 pb-20 px-4 sm:px-6 w-full max-w-6xl mx-auto relative">
-      {/* Editorial Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-        <span className="text-gold text-[10px] sm:text-[11px] uppercase tracking-[0.28em] font-mono font-semibold block mb-3">
-          Location &amp; Sanctuary &middot; San Diego
-        </span>
-        <h1
-          className="font-sans font-black uppercase tracking-tight text-white leading-[0.98] mb-4"
-          style={{ fontSize: 'clamp(2rem, 5vw, 3.75rem)' }}
-        >
-          FIND US ON{' '}
-          <span className="font-serif italic font-normal text-gold-gradient capitalize">
-            University Ave
-          </span>
-        </h1>
-        <div className="divider-gold-fade max-w-xs mx-auto mb-4" />
-        <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
-          {address} &middot; Easy street parking &amp; central San Diego access
-        </p>
-      </div>
+    <div className="pt-32 md:pt-44 pb-20 px-5 sm:px-8 lg:px-12 w-full max-w-[1440px] mx-auto relative">
+      <PageTitle label='Directions' title={'Find us on\nUniversity Ave.'} intro={address} />
 
       {/* Sculpted Google Maps Pavilion */}
       <div className="card-luxury rounded-[2.75rem]! p-3 sm:p-5 md:p-6 border border-white/[0.1] shadow-[0_35px_100px_rgba(0,0,0,0.85)] relative overflow-hidden">

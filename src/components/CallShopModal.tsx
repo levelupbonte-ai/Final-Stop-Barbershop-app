@@ -34,7 +34,7 @@ export default function CallShopModal({ isOpen, onClose }: CallShopModalProps) {
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-fadeIn font-sans"
+      data-lenis-prevent className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-fadeIn font-sans"
       onClick={onClose}
     >
       <div 
@@ -61,7 +61,7 @@ export default function CallShopModal({ isOpen, onClose }: CallShopModalProps) {
               <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-gold font-bold block">
                 Direct Salon Desk
               </span>
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-white leading-tight">
+              <h2 className="text-xl sm:text-2xl font-serif font-medium text-white leading-tight">
                 Call Final Stop
               </h2>
             </div>

@@ -19,7 +19,7 @@ export default function NotFoundPage({
   const { site } = useSiteData();
 
   return (
-    <div className="relative flex items-center justify-center pt-32 pb-24 px-6 overflow-hidden">
+    <div className="relative flex items-center justify-center pt-40 pb-28 px-6 overflow-hidden">
       {/* Ambient Gold Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-gold/[0.08] rounded-full blur-[130px] pointer-events-none"></div>
 
@@ -38,10 +38,10 @@ export default function NotFoundPage({
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif font-black text-white leading-none tracking-tight mb-4"
+          className="font-serif font-light italic text-white leading-none tracking-tight mb-4"
           style={{ fontSize: 'clamp(4.5rem, 12vw, 8.5rem)' }}
         >
-          <span className="bg-gradient-to-b from-[#E5C98B] via-[#C5A059] to-[#7A5E28] bg-clip-text text-transparent">
+          <span className="text-gold">
             404
           </span>
         </motion.h1>
@@ -50,7 +50,7 @@ export default function NotFoundPage({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.16 }}
-          className="text-2xl sm:text-3xl font-serif font-bold text-white mb-4"
+          className="text-2xl sm:text-3xl font-serif font-medium text-white mb-4"
         >
           This Chair Doesn&apos;t Exist.
         </motion.h2>

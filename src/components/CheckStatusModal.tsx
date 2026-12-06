@@ -131,7 +131,7 @@ export default function CheckStatusModal({
   const resStatus = result?.status || 'confirmed';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+    <div data-lenis-prevent className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
       
       <div 
         id="check-status-modal-content"
@@ -156,7 +156,7 @@ export default function CheckStatusModal({
               Live Tracking &bull; Appointments &amp; Waitlist
             </span>
           </div>
-          <h3 className="text-2xl font-serif font-bold text-white mb-1.5">
+          <h3 className="text-2xl font-serif font-medium text-white mb-1.5">
             Check Reservation / Ticket Status
           </h3>
           <p className="text-xs text-gray-400 leading-relaxed">

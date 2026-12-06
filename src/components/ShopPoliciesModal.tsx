@@ -15,7 +15,7 @@ export default function ShopPoliciesModal({ isOpen, onClose }: ShopPoliciesModal
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-fadeIn font-sans">
+    <div data-lenis-prevent className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-fadeIn font-sans">
       <div 
         ref={modalBodyRef}
         className="card-luxury rounded-[2.5rem]! border border-gold/40 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-[0_32px_90px_rgba(0,0,0,0.92)] relative text-gray-300 scroll-smooth"
@@ -28,7 +28,7 @@ export default function ShopPoliciesModal({ isOpen, onClose }: ShopPoliciesModal
               <Shield className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base sm:text-xl font-serif font-bold text-white">
+              <h2 className="text-base sm:text-xl font-serif font-medium text-white">
                 Salon Safety &amp; House Policies
               </h2>
               <p className="text-[10px] font-sans font-bold text-gold uppercase tracking-[0.2em]">
@@ -51,7 +51,7 @@ export default function ShopPoliciesModal({ isOpen, onClose }: ShopPoliciesModal
           
           {/* Rule 1: Sterilization & Hygiene Standards */}
           <div className="bg-white/[0.025] border border-white/10 p-5 rounded-3xl">
-            <div className="flex items-center gap-2.5 text-gold font-serif font-bold text-sm sm:text-base mb-2.5">
+            <div className="flex items-center gap-2.5 text-gold font-serif font-medium text-sm sm:text-base mb-2.5">
               <Shield className="w-4 h-4 shrink-0" />
               <span>1. Hospital-Grade Hygiene &amp; Sterilization</span>
             </div>
@@ -76,7 +76,7 @@ export default function ShopPoliciesModal({ isOpen, onClose }: ShopPoliciesModal
 
           {/* Rule 2: Scalp Cleanliness & Hair Preparedness */}
           <div className="bg-white/[0.025] border border-white/10 p-5 rounded-3xl">
-            <div className="flex items-center gap-2.5 text-gold font-serif font-bold text-sm sm:text-base mb-2.5">
+            <div className="flex items-center gap-2.5 text-gold font-serif font-medium text-sm sm:text-base mb-2.5">
               <Scissors className="w-4 h-4 shrink-0" />
               <span>2. Hair Preparedness &amp; Scalp Health (Braids &amp; Cuts)</span>
             </div>
@@ -97,7 +97,7 @@ export default function ShopPoliciesModal({ isOpen, onClose }: ShopPoliciesModal
 
           {/* Rule 3: Punctuality & 15-Minute Grace Period */}
           <div className="bg-white/[0.025] border border-white/10 p-5 rounded-3xl">
-            <div className="flex items-center gap-2.5 text-gold font-serif font-bold text-sm sm:text-base mb-2.5">
+            <div className="flex items-center gap-2.5 text-gold font-serif font-medium text-sm sm:text-base mb-2.5">
               <Clock className="w-4 h-4 shrink-0" />
               <span>3. Punctuality &amp; 15-Minute Grace Period</span>
             </div>
@@ -122,7 +122,7 @@ export default function ShopPoliciesModal({ isOpen, onClose }: ShopPoliciesModal
 
           {/* Rule 4: Children & Family Safety */}
           <div className="bg-white/[0.025] border border-white/10 p-5 rounded-3xl">
-            <div className="flex items-center gap-2.5 text-gold font-serif font-bold text-sm sm:text-base mb-2.5">
+            <div className="flex items-center gap-2.5 text-gold font-serif font-medium text-sm sm:text-base mb-2.5">
               <HeartHandshake className="w-4 h-4 shrink-0" />
               <span>4. Children, Youth &amp; Atmosphere</span>
             </div>
@@ -147,7 +147,7 @@ export default function ShopPoliciesModal({ isOpen, onClose }: ShopPoliciesModal
 
           {/* Rule 5: Payment & Pricing Transparency */}
           <div className="bg-white/[0.025] border border-white/10 p-5 rounded-3xl">
-            <div className="flex items-center gap-2.5 text-gold font-serif font-bold text-sm sm:text-base mb-2.5">
+            <div className="flex items-center gap-2.5 text-gold font-serif font-medium text-sm sm:text-base mb-2.5">
               <Shield className="w-4 h-4 shrink-0" />
               <span>5. Transparent Pricing &amp; Payment Terms</span>
             </div>

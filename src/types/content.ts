@@ -87,7 +87,7 @@ export interface SiteConfig {
     mapsUrl: string;
     coordinates: { lat: number; lng: number } | null;
   };
-  hours: { summary: string[] };
+  hours: { summary: string[]; weekly: Record<string, [string, string] | null> };
   social: Record<string, string>;
   booking: { timeSlots: string[]; cancellationPolicy: string };
   waitlist: { open: boolean; minutesPerClient: number };
