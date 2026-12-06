@@ -4,7 +4,7 @@ import { ArrowUpRight, Plus } from 'lucide-react';
 import { NavView } from '../../components/Navbar';
 import { useSiteData } from '../../lib/site/SiteDataProvider';
 import { EASE, Marquee, ParallaxImage, Reveal, SplitWords } from '../../components/fx';
-import { PillButton, SectionHead, StatusPill, barberCraft, barberPhoto } from '../../components/kit';
+import { NoMenuYet, PillButton, SectionHead, StatusPill, barberCraft, barberPhoto } from '../../components/kit';
 import ImageLightboxModal, { LightboxImageItem } from '../../components/ImageLightboxModal';
 import {
   SPECIALIST_UNIVERSES,
@@ -111,7 +111,7 @@ function Hero({
           </motion.div>
         </div>
 
-        <div className='grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-5'>
+        <div className='grid grid-cols-2 items-start gap-3 sm:gap-4 lg:col-span-5'>
           {pair.map((b, i) => (
             <motion.button
               key={b.id}
@@ -196,8 +196,7 @@ function Menu({ onBook, onServices }: { onBook: (service: string, barberId?: str
   const [tab, setTab] = useState<SpecialistKey>('lusca');
   const barber = getBarberForSpecialist(barbers, tab);
   const list = useMemo(() => {
-    const own = services.filter((s) => getServiceSpecialist(s) === tab);
-    return (own.length ? own : services).slice(0, 7);
+    return services.filter((s) => getServiceSpecialist(s) === tab).slice(0, 7);
   }, [services, tab]);
 
   return (
@@ -263,6 +262,11 @@ function Menu({ onBook, onServices }: { onBook: (service: string, barberId?: str
                 </button>
               </li>
             ))}
+            {list.length === 0 && (
+              <li className='py-10'>
+                <NoMenuYet name={barber?.name ?? SPECIALIST_UNIVERSES[tab].name} />
+              </li>
+            )}
           </motion.ul>
         </AnimatePresence>
 

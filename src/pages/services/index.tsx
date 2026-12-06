@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { useSiteData } from '../../lib/site/SiteDataProvider';
 import { EASE, Reveal } from '../../components/fx';
-import { PageIntro, PillButton, barberPhoto } from '../../components/kit';
+import { NoMenuYet, PageIntro, PillButton, barberPhoto } from '../../components/kit';
 import {
   SPECIALIST_UNIVERSES,
   SpecialistKey,
@@ -29,8 +29,7 @@ export default function ServicesPage({ onNavigateToBooking, onNavigateToBarbers 
   const meta = SPECIALIST_UNIVERSES[tab];
 
   const own = useMemo(() => {
-    const list = services.filter((s) => getServiceSpecialist(s) === tab);
-    return list.length ? list : services;
+    return services.filter((s) => getServiceSpecialist(s) === tab);
   }, [services, tab]);
 
   const categories = useMemo(() => ['All', ...Array.from(new Set(own.map((s) => s.category).filter(Boolean)))], [own]);
@@ -79,16 +78,18 @@ export default function ServicesPage({ onNavigateToBooking, onNavigateToBarbers 
                   <span className='block font-serif text-2xl font-light text-ivory'>{b?.name ?? SPECIALIST_UNIVERSES[key].name}</span>
                   <span className='block text-xs text-ivory/55'>{SPECIALIST_UNIVERSES[key].universeTitle}</span>
                 </span>
-                <span className={`text-[11px] font-semibold tabular-nums tracking-[0.14em] ${active ? 'text-gold' : 'text-ivory/40'}`}>
-                  {count}
-                </span>
+                {count > 0 && (
+                  <span className={`text-[11px] font-semibold tabular-nums tracking-[0.14em] ${active ? 'text-gold' : 'text-ivory/40'}`}>
+                    {count}
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
 
         {/* Filters */}
-        <div className='mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
+        <div className={`mt-10 flex-col gap-4 md:flex-row md:items-center md:justify-between ${own.length ? 'flex' : 'hidden'}`}>
           <div className='-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0' data-lenis-prevent-horizontal>
             {categories.map((c) => (
               <button
@@ -152,7 +153,13 @@ export default function ServicesPage({ onNavigateToBooking, onNavigateToBarbers 
                 </button>
               </li>
             ))}
-            {shown.length === 0 && <li className='py-10 text-sm text-ivory/50'>No service matches this search.</li>}
+            {own.length === 0 ? (
+              <li className='py-10'>
+                <NoMenuYet name={barber?.name ?? meta.name} />
+              </li>
+            ) : (
+              shown.length === 0 && <li className='py-10 text-sm text-ivory/50'>No service matches this search.</li>
+            )}
           </motion.ul>
         </AnimatePresence>
 
